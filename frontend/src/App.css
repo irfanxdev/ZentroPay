@@ -182,3 +182,72 @@
     border-right-color: var(--border);
   }
 }
+
+/* Landing page hero styles */
+.landing-hero {
+  position: relative;
+  padding: 48px 0;
+}
+.landing-hero .glow-overlay {
+  z-index: 0;
+}
+.landing-hero h1 {
+  z-index: 10;
+}
+.landing-hero img {
+  z-index: 5;
+  max-height: 520px;
+}
+
+.landing-hero .text-muted {
+  color: var(--text-secondary);
+}
+
+.landing-hero .placeholder {
+  width: 100%;
+  max-width: 520px;
+  height: 420px;
+  background: linear-gradient(180deg, #f3f4f6, #e5e7eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(2,6,23,0.08);
+}
+
+.hero-photo-wrapper {
+  width: 100%;
+  max-width: 520px;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(2,6,23,0.08);
+}
+
+.hero-photo {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transform: translateY(-80px); /* shift image upward to hide its original navbar */
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .hero-photo-wrapper {
+    max-width: 100%;
+    height: 360px;
+  }
+  .hero-photo {
+    transform: translateY(-60px);
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-hero {
+    padding: 28px 0;
+  }
+  .landing-hero img {
+    max-width: 100%;
+    max-height: 360px;
+  }
+}
