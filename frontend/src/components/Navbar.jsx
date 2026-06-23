@@ -8,10 +8,11 @@ const Navbar = () => {
   const location = useLocation();
   const { isAuth, logout } = useAuth();
 
-  // Restore theme from localStorage (defaults to dark)
   const [isDark, setIsDark] = useState(() => {
     const saved = localStorage.getItem('zentropay-theme');
-    return saved ? saved === 'dark' : true;
+    if (saved === 'light') return false;
+    if (saved === 'dark') return true;
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? true;
   });
 
   const [activeTab, setActiveTab] = useState('home');
@@ -101,7 +102,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[100]">
+    <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-100">
       <nav 
         className="glass-nav flex items-center gap-2 px-3 py-2 rounded-full relative" 
         onMouseLeave={() => setHoveredTab(null)}
@@ -131,7 +132,7 @@ const Navbar = () => {
               {activeTab === item.id && (
                 <motion.div
                   layoutId="active-nav-indicator"
-                  className="absolute inset-0 bg-[var(--nav-hover)] rounded-xl -z-10"
+                  className="absolute inset-0 bg-nav-hover rounded-xl -z-10"
                   initial={false}
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 />
@@ -139,7 +140,7 @@ const Navbar = () => {
               
               {/* Notification dot indicator on the icon */}
               {item.id === 'notifications' && dummyNotifications.some(n => !n.read) && (
-                <div className="absolute top-2.5 right-2.5 w-2 h-2 bg-blue-500 rounded-full border border-[var(--bg-primary)]" />
+                <div className="absolute top-2.5 right-2.5 w-2 h-2 bg-blue-500 rounded-full border border-bg-primary" />
               )}
               
               <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
@@ -155,10 +156,10 @@ const Navbar = () => {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 5, scale: 0.95 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute -top-12 left-1/2 -translate-x-1/2 bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-semibold px-3 py-1.5 rounded-lg shadow-xl pointer-events-none whitespace-nowrap z-50"
+                  className="absolute -top-12 left-1/2 -translate-x-1/2 bg-primary-var text-bg-primary text-xs font-semibold px-3 py-1.5 rounded-lg shadow-xl pointer-events-none whitespace-nowrap z-50"
                 >
                   {item.label}
-                  <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[var(--text-primary)] rotate-45" />
+                  <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-primary-var rotate-45" />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -176,19 +177,19 @@ const Navbar = () => {
                 >
                   {!isAuth ? (
                     <>
-                      <div className="px-3 py-2 mb-1 border-b border-[var(--glass-border)]">
-                        <p className="text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Account</p>
+                      <div className="px-3 py-2 mb-1 border-b border-glass">
+                        <p className="text-xs font-semibold text-secondary-var uppercase tracking-wider">Account</p>
                       </div>
                       <Link 
                         to="/auth/login" 
-                        className="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all nav-item hover:text-[var(--accent)] hover:bg-[var(--nav-hover)]"
+                        className="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all nav-item hover:text-accent hover:bg-nav-hover"
                       >
                         <LoginIcon /> 
                         <span>Login</span>
                       </Link>
                       <Link 
                         to="/auth/signup" 
-                        className="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all bg-[var(--accent)] text-[var(--bg-primary)] hover:opacity-90 shadow-lg mt-1"
+                        className="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all bg-accent text-bg-primary hover:opacity-90 shadow-lg mt-1"
                       >
                         <SignupIcon /> 
                         <span>Create Account</span>
@@ -196,18 +197,18 @@ const Navbar = () => {
                     </>
                   ) : (
                     <>
-                      <div className="px-3 py-2 mb-1 flex items-center gap-3 border-b border-[var(--glass-border)]">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                      <div className="px-3 py-2 mb-1 flex items-center gap-3 border-b border-glass">
+                        <div className="w-8 h-8 rounded-full bg-linear-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-sm shadow-md">
                           U
                         </div>
                         <div className="flex flex-col">
                           <span className="text-sm font-bold truncate">My Account</span>
-                          <span className="text-xs text-[var(--text-secondary)] truncate">Manage profile</span>
+                          <span className="text-xs text-secondary-var truncate">Manage profile</span>
                         </div>
                       </div>
                       <Link 
                         to="/dashboard" 
-                        className="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all nav-item hover:text-[var(--accent)] mt-1"
+                        className="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all nav-item hover:text-accent mt-1"
                       >
                         <LayoutIcon /> 
                         <span>Dashboard</span>
@@ -236,9 +237,9 @@ const Navbar = () => {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute bottom-full mb-4 right-[-4rem] sm:right-[-2rem] w-[320px] max-w-[calc(100vw-2rem)] glass-card rounded-3xl p-4 flex flex-col gap-3 shadow-2xl origin-bottom"
+                  className="absolute bottom-full mb-4 -right-16 sm:-right-8 w-[320px] max-w-[calc(100vw-2rem)] glass-card rounded-3xl p-4 flex flex-col gap-3 shadow-2xl origin-bottom"
                 >
-                  <div className="flex items-center justify-between px-1 pb-3 border-b border-[var(--glass-border)]">
+                  <div className="flex items-center justify-between px-1 pb-3 border-b border-glass">
                     <span className="font-bold text-base tracking-tight">Notifications</span>
                     {dummyNotifications.some(n => !n.read) && (
                       <span className="text-[10px] bg-blue-500 text-white px-2.5 py-1 rounded-full font-bold uppercase tracking-wider shadow-sm">
@@ -248,14 +249,14 @@ const Navbar = () => {
                   </div>
                   <div className="max-h-72 overflow-y-auto flex flex-col gap-2 pr-1 custom-scrollbar">
                     {dummyNotifications.map(notif => (
-                      <div key={notif.id} className="p-3 rounded-2xl hover:bg-[var(--nav-hover)] transition-all duration-300 cursor-pointer flex flex-col gap-1.5 group border border-transparent hover:border-[var(--glass-border)]">
+                      <div key={notif.id} className="p-3 rounded-2xl hover:bg-nav-hover transition-all duration-300 cursor-pointer flex flex-col gap-1.5 group border border-transparent hover:border-glass">
                         <div className="flex items-start justify-between gap-3">
-                          <p className={`text-sm leading-snug ${notif.read ? 'text-[var(--text-secondary)]' : 'text-[var(--text-primary)] font-semibold'}`}>
+                          <p className={`text-sm leading-snug ${notif.read ? 'text-secondary-var' : 'text-primary-var font-semibold'}`}>
                             {notif.text}
                           </p>
                           {!notif.read && <div className="w-2.5 h-2.5 rounded-full bg-blue-500 mt-1 flex-shrink-0 shadow-[0_0_8px_rgba(59,130,246,0.5)]" />}
                         </div>
-                        <span className="text-xs text-[var(--text-secondary)] font-medium group-hover:text-[var(--text-primary)] transition-colors opacity-70">
+                        <span className="text-xs text-secondary-var font-medium group-hover:text-primary-var transition-colors opacity-70">
                           {notif.time}
                         </span>
                       </div>
